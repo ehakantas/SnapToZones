@@ -2,6 +2,8 @@
 
 SnapToZones is a small Windows 10/11 tray app. While you drag a window, an overlay appears next to your cursor and shows every connected monitor with the layouts you chose for it. Drop the window on a zone and it snaps there.
 
+**[Get SnapToZones from the Microsoft Store (free)](https://apps.microsoft.com/detail/9P8SSW540N96)**
+
 > **Status:** early development. Things can change between releases. See the [latest release](https://github.com/ehakantas/SnapToZones/releases/latest).
 
 ## Contents
@@ -11,17 +13,26 @@ SnapToZones is a small Windows 10/11 tray app. While you drag a window, an overl
 3. [Choose when the overlay appears](#choose-when-the-overlay-appears)
 4. [Edit layouts](#edit-layouts)
 5. [Change the overlay size](#change-the-overlay-size)
-6. [Start with Windows](#start-with-windows)
-7. [Troubleshooting](#troubleshooting)
-8. [Uninstall](#uninstall)
-9. [Building from source](#building-from-source)
+6. [Restore the previous size](#restore-the-previous-size)
+7. [Start with Windows](#start-with-windows)
+8. [Troubleshooting](#troubleshooting)
+9. [Microsoft Store version](#microsoft-store-version)
+10. [Uninstall](#uninstall)
 
 ## Install
+
+There are two ways to get SnapToZones. Both are the same app.
+
+**Microsoft Store (recommended):** open the [SnapToZones page in the Microsoft Store](https://apps.microsoft.com/detail/9P8SSW540N96) and choose **Get**. The Store keeps the app up to date for you.
+
+**Installer:**
 
 1. Open the [latest release](https://github.com/ehakantas/SnapToZones/releases/latest) and download `SnapToZones-Setup-<version>.exe`.
 2. Run it. Setup installs for your user account only, so it does not ask for administrator rights.
 3. Leave **Start SnapToZones when I sign in to Windows** ticked if you want the app to start automatically (it is ticked by default).
 4. Finish setup. SnapToZones starts and puts an icon in the notification area (system tray).
+
+The installer is updated by downloading a newer release; the Store version may be a little behind the latest release.
 
 Right-click the tray icon, or double-click it to open Layouts. The menu looks like this:
 
@@ -29,9 +40,9 @@ Right-click the tray icon, or double-click it to open Layouts. The menu looks li
 
 Requirements: 64-bit Windows 10 or 11. The installer ships everything the app needs, so you do not need to install .NET.
 
-### About the SmartScreen warning
+### About the SmartScreen warning (installer only)
 
-The installer is not code-signed yet. Windows SmartScreen may show "Windows protected your PC" when you run it. If you trust the download, choose **More info**, then **Run anyway**. You can inspect the source code in this repository and the build in the GitHub Actions workflow before you decide.
+The installer is not code-signed yet. Windows SmartScreen may show "Windows protected your PC" when you run it. If you trust the download, choose **More info**, then **Run anyway**. The Microsoft Store version does not show this warning.
 
 ## Snap a window
 
@@ -49,6 +60,7 @@ Good to know:
 - A maximized window is restored first, then snapped.
 - If you release the mouse outside every zone, the window simply drops where you let go.
 - Full-screen windows (games, video players) are ignored. No overlay appears and nothing snaps.
+- Resizing a window by its edges or corners does not show the overlay. It only appears when you move a window.
 
 ## Choose when the overlay appears
 
@@ -57,7 +69,8 @@ By default the overlay appears on every window drag. If that is too much, config
 1. Right-click the tray icon and choose **Settings...**.
 2. Under **Show the overlay while holding**, pick one of: **Nothing (always)**, **Shift**, **Ctrl**, **Alt**, or **Custom**.
 3. For **Custom**, click the key box and press any keyboard key. Press **Esc** to cancel recording.
-Settings are saved as soon as you change them.
+
+Settings are saved as soon as you change them. There is no Save button.
 
 ![Settings page with the trigger key options](docs/images/settings-trigger.png)
 
@@ -112,17 +125,17 @@ In **Settings...**, switch between **Off** and **Start with Windows**. This is t
 
 To report a problem, turn the log on, reproduce the problem, then open an [issue](https://github.com/ehakantas/SnapToZones/issues) and attach the relevant lines.
 
-## Microsoft Store build
+## Microsoft Store version
 
-The Microsoft Store version is the same app packaged as MSIX. Differences from the installer build:
+The Microsoft Store version is the same app, delivered through the Store. Differences from the installer build:
 
-- The Store updates it; the app never updates itself (it has no update code in any build).
-- "Start with Windows" uses the package's startup task instead of a registry entry. If you turned it off in **Settings > Apps > Startup**, Windows keeps it off until you turn it back on there.
-- Windows keeps the settings and log inside the package's private data and removes them when you uninstall.
+- The Store updates it. The app never updates itself.
+- "Start with Windows" uses the Store package's startup entry. If you turned it off in **Settings > Apps > Startup**, Windows keeps it off until you turn it back on there.
+- Windows keeps the settings and log inside the app's private data and removes them when you uninstall.
 
 ## Uninstall
 
-Remove SnapToZones in **Settings > Apps > Installed apps**. Your layouts and settings in `%AppData%\SnapToZones` are kept, so a later reinstall finds them again. Delete that folder if you want a clean slate.
+Remove SnapToZones in **Settings > Apps > Installed apps**. For the installer version, your layouts and settings in `%AppData%\SnapToZones` are kept, so a later reinstall finds them again. Delete that folder if you want a clean slate. The Store version removes its data on uninstall.
 
 ## License
 

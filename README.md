@@ -114,13 +114,11 @@ To report a problem, turn the log on, reproduce the problem, then open an [issue
 
 ## Microsoft Store build
 
-The Microsoft Store version is the same app packaged as MSIX (see `packaging/`). Differences from the installer build:
+The Microsoft Store version is the same app packaged as MSIX. Differences from the installer build:
 
 - The Store updates it; the app never updates itself (it has no update code in any build).
 - "Start with Windows" uses the package's startup task instead of a registry entry. If you turned it off in **Settings > Apps > Startup**, Windows keeps it off until you turn it back on there.
 - Windows keeps the settings and log inside the package's private data and removes them when you uninstall.
-
-Maintainers: put the values from Partner Center (Product identity) into `packaging/store-identity.json`; CI then produces an unsigned `SnapToZones-Store.msix` artifact that can be uploaded to Partner Center, which signs it.
 
 ## Uninstall
 

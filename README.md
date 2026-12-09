@@ -10,14 +10,15 @@ SnapToZones is a small Windows 10/11 tray app. While you drag a window, an overl
 
 1. [Install](#install)
 2. [Snap a window](#snap-a-window)
-3. [Choose when the overlay appears](#choose-when-the-overlay-appears)
-4. [Edit layouts](#edit-layouts)
-5. [Change the overlay size](#change-the-overlay-size)
-6. [Restore the previous size](#restore-the-previous-size)
-7. [Start with Windows](#start-with-windows)
-8. [Troubleshooting](#troubleshooting)
-9. [Microsoft Store version](#microsoft-store-version)
-10. [Uninstall](#uninstall)
+3. [Choose a theme](#choose-a-theme)
+4. [Choose when the overlay appears](#choose-when-the-overlay-appears)
+5. [Edit layouts](#edit-layouts)
+6. [Change the overlay size](#change-the-overlay-size)
+7. [Restore the previous size](#restore-the-previous-size)
+8. [Start with Windows](#start-with-windows)
+9. [Troubleshooting](#troubleshooting)
+10. [Microsoft Store version](#microsoft-store-version)
+11. [Uninstall](#uninstall)
 
 ## Install
 
@@ -36,7 +37,10 @@ The installer is updated by downloading a newer release; the Store version may b
 
 Right-click the tray icon, or double-click it to open Layouts. The menu looks like this:
 
-![The SnapToZones tray menu with Layouts, Settings and Exit](docs/images/tray-menu.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/tray-menu-dark.png">
+  <img alt="The SnapToZones tray menu with Layouts, Settings and Exit" src="docs/images/tray-menu-light.png">
+</picture>
 
 Requirements: 64-bit Windows 10 or 11. The installer ships everything the app needs, so you do not need to install .NET.
 
@@ -51,16 +55,29 @@ The installer is not code-signed yet. Windows SmartScreen may show "Windows prot
 3. Move the cursor over a zone. The zone under the cursor is highlighted.
 4. Release the mouse button. The window is resized and moved to fill that zone.
 
-![The snap panel while dragging a window, with one zone highlighted in blue](docs/images/snap-overlay.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/snap-overlay-dark.png">
+  <img alt="The snap panel while dragging a window, with one zone highlighted in blue" src="docs/images/snap-overlay-light.png" width="452">
+</picture>
 
 Good to know:
 
 - The panel is placed once and then stays still, so you can carry the window into it. It never takes mouse clicks, so it does not get in the way.
 - Zones fill the monitor's usable area, so the taskbar is never covered.
 - A maximized window is restored first, then snapped.
+- To make a window full screen on a monitor, release it on that monitor's name at the top of the panel (marked **Full screen**).
 - If you release the mouse outside every zone, the window simply drops where you let go.
 - Full-screen windows (games, video players) are ignored. No overlay appears and nothing snaps.
 - Resizing a window by its edges or corners does not show the overlay. It only appears when you move a window.
+
+## Choose a theme
+
+SnapToZones comes in a light and a dark theme, and both the app window and the overlay panel follow it. By default it follows the Windows color mode. To change it, open **Settings...** and pick **Light**, **Dark** or **Use system setting** under **App theme**. It applies right away.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-theme-dark.png">
+  <img alt="The App theme setting with Light, Dark and Use system setting" src="docs/images/settings-theme-light.png">
+</picture>
 
 ## Choose when the overlay appears
 
@@ -72,7 +89,10 @@ By default the overlay appears on every window drag. If that is too much, config
 
 Settings are saved as soon as you change them. There is no Save button.
 
-![Settings page with the trigger key options](docs/images/settings-trigger.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-trigger-dark.png">
+  <img alt="Settings page with the trigger key options" src="docs/images/settings-trigger-light.png">
+</picture>
 
 You can press the key before you start dragging or while you are already dragging. If you release the key before you drop the window, the overlay hides and the window is not snapped.
 
@@ -80,7 +100,10 @@ You can press the key before you start dragging or while you are already draggin
 
 Open the editor from the tray icon: double-click it, or right-click and choose **Layouts...**.
 
-![The layout editor with a three-zone layout and one zone selected](docs/images/layouts-editor.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/layouts-editor-dark.png">
+  <img alt="The layout editor with a three-zone layout and one zone selected" src="docs/images/layouts-editor-light.png">
+</picture>
 
 ### Pick a monitor
 
@@ -105,23 +128,29 @@ Changes are saved automatically. The status line at the top right of the window 
 
 ## Change the overlay size
 
-In **Settings...**, use the **Overlay size** slider (10% to 200%) or press **100%** to reset it. A preview below the slider shows the panel at its real size, with the zone under the cursor highlighted. It applies right away.
+In **Settings...**, use the **Overlay size** slider (10% to 200%) or press **Reset** to go back to 100%. A preview below the slider shows the panel at its real size, with the zone under the cursor highlighted. It applies right away.
 
-![Overlay size slider with preview](docs/images/settings-overlay-size.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-overlay-size-dark.png">
+  <img alt="Overlay size slider with preview" src="docs/images/settings-overlay-size-light.png">
+</picture>
 
 ## Restore the previous size
 
-Grabbing a window that SnapToZones snapped by its title bar gives back the size it had before the snap. To turn this off, open **Settings...** and set **Restore previous size** to **Off**. It is on by default.
+Grabbing a window that SnapToZones snapped by its title bar gives back the size it had before the snap. To turn this off, open **Settings...** and switch **Restore previous size** off. It is on by default.
 
 ## Start with Windows
 
-In **Settings...**, switch between **Off** and **Start with Windows**. This is the same per-user startup entry the installer creates.
+In **Settings...**, switch **Start with Windows** on or off. This is the same per-user startup entry the installer creates.
 
 ## Troubleshooting
 
-**Something is not working?** SnapToZones can write a diagnostic log to `%AppData%\SnapToZones\log.txt`. It is off by default. Under **Diagnostic log** in **Settings...**, choose **On** to record events such as drags and snaps. No window titles are written, and the file starts over at 1 MB.
+**Something is not working?** SnapToZones can write a diagnostic log to `%AppData%\SnapToZones\log.txt`. It is off by default. In **Settings...**, switch **Diagnostic log** on to record events such as drags and snaps. No window titles are written, and the file starts over at 1 MB.
 
-![The Diagnostic log setting with Off and On](docs/images/settings-logging.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-logging-dark.png">
+  <img alt="The Diagnostic log switch in Settings" src="docs/images/settings-logging-light.png">
+</picture>
 
 To report a problem, turn the log on, reproduce the problem, then open an [issue](https://github.com/ehakantas/SnapToZones/issues) and attach the relevant lines.
 

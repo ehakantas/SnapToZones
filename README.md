@@ -168,8 +168,6 @@ Remove SnapToZones in **Settings > Apps > Installed apps**. For the installer ve
 
 ## License
 
-SnapToZones is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
-You may use, modify and share it for noncommercial purposes. Commercial use, including
-selling or redistributing it for a fee, requires a separate license from the owner.
+You may install and use SnapToZones free of charge on any computer you own or control, including computers provided by your employer or school, for personal or work use. You may not sell, redistribute, modify or reverse engineer it. See the [End User License Terms](EULA.md) for details.
 
 The source code is not published. This repository holds the documentation, the privacy policy and the downloadable releases. Bug reports and feature requests are welcome as [issues](https://github.com/ehakantas/SnapToZones/issues).
